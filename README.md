@@ -386,6 +386,25 @@ Official Cursor plugins for popular developer tools, frameworks, and SaaS produc
 | `luma` | [Luma](third_party/luma/) | Cursor | Integrations | Connect Luma to find events and manage the ones you host, including discovering public events, viewing and managing guests, tickets, coupons, blasts, calendars, and contacts. |
 Author values match each plugin’s `plugin.json` `author.name` (Cursor lists `plugins@cursor.com` in the manifest).
 
+## Install from the agents marketplace
+
+Primary entry for agent-agnostic installs: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). It lists the first-party skill plugins in this repo. Claude Code and Codex manifests are included for those agents.
+
+```sh
+# Agents marketplace (any client that reads .agents/plugins/marketplace.json):
+# add GamerDubz/plugins (or cursor/plugins), then install <plugin>@cursor-plugins
+
+# Codex
+codex plugin marketplace add GamerDubz/plugins
+codex plugin install advisor@cursor-plugins
+
+# Claude Code
+claude plugin marketplace add GamerDubz/plugins
+claude plugin install advisor@cursor-plugins
+```
+
+Replace `advisor` with any plugin name from the table above that ships skills.
+
 ## Repository structure
 
 This is a multi-plugin marketplace repository. The root `.cursor-plugin/marketplace.json` lists all plugins, and each plugin has its own manifest:
